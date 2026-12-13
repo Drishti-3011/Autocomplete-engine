@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autocomplete Engine Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">A</span><div><strong>AutoSuggest</strong><small>ENGINE CONSOLE</small></div></div>
+      <nav>
+        <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+        <a class="nav-item" href="#demo">⌕ <span>Live Playground</span></a>
+        <a class="nav-item" href="#activity">◷ <span>Search Activity</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> All systems operational</div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><p class="eyebrow">DATA STRUCTURES / PROJECT</p><h1>Autocomplete Engine</h1><p class="subtitle">Trie-powered search with frequency ranking and personalized history.</p></div>
+        <div class="user-pill"><span class="avatar">JD</span><span><b>Demo User</b><small>Local session</small></span></div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total indexed words</span><span class="stat-icon purple">Aa</span></div><strong id="wordCount">0</strong><small>Words stored in the trie</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Searches performed</span><span class="stat-icon blue">⌕</span></div><strong id="searchCount">0</strong><small>Live prefix queries</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Average response</span><span class="stat-icon green">⚡</span></div><strong id="avgTime">0.00 <em>ms</em></strong><small>Measured in this browser</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Active user</span><span class="stat-icon orange">♙</span></div><strong class="user-stat">user_001</strong><small>History stored with a Map</small></article>
+      </section>
+
+      <section class="content-grid" id="demo">
+        <article class="panel search-panel">
+          <div class="panel-heading"><div><p class="eyebrow">INTERACTIVE DEMO</p><h2>Try the search engine</h2></div><span class="live-badge"><i></i> LIVE</span></div>
+          <label class="field-label" for="searchInput">Enter a word or prefix</label>
+          <div class="search-box"><span class="search-symbol">⌕</span><input id="searchInput" type="text" placeholder="Try “py”, “app”, or “data”..." autocomplete="off" /><kbd>⌘ K</kbd></div>
+          <div class="search-meta"><span id="resultLabel">Start typing to see suggestions</span><span>TOP 5 RESULTS</span></div>
+          <div id="suggestions" class="suggestions empty-state"><div class="empty-icon">⌕</div><b>Your suggestions will appear here</b><span>Type a prefix to explore trie search.</span></div>
+          <div class="algorithm-note"><span class="note-icon">✦</span><span><b>How it works</b><br/>The trie finds matching prefixes. A max-heap ranks matching words by frequency.</span></div>
+        </article>
+
+        <article class="panel side-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ENGINE INSIGHTS</p><h2>Data structures</h2></div></div>
+          <div class="structure-row"><div class="structure-icon trie-icon">T</div><div class="structure-copy"><b>Trie</b><span>Prefix lookup and word storage</span></div><span class="tag">SEARCH</span></div>
+          <div class="structure-row"><div class="structure-icon heap-icon">H</div><div class="structure-copy"><b>Max-Heap</b><span>Top suggestions by frequency</span></div><span class="tag">RANK</span></div>
+          <div class="structure-row"><div class="structure-icon hash-icon">#</div><div class="structure-copy"><b>Hash Map</b><span>User-specific recent searches</span></div><span class="tag">PERSONALIZE</span></div>
+          <div class="divider"></div>
+          <div class="complexity-title">Expected operations</div>
+          <div class="complexity-row"><span>Insert word</span><code>O(L)</code></div>
+          <div class="complexity-row"><span>Find prefix</span><code>O(P + M)</code></div>
+          <div class="complexity-row"><span>Heap ranking</span><code>O(M log M)</code></div>
+          <div class="complexity-row"><span>User history lookup</span><code>O(1) avg.</code></div>
+          <p class="complexity-foot">L = word length · P = prefix length · M = matches</p>
+        </article>
+      </section>
+
+      <section class="bottom-grid" id="activity">
+        <article class="panel history-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PERSONALIZATION</p><h2>Recent search history</h2></div><button id="clearHistory" class="text-button">Clear history</button></div>
+          <div id="historyList" class="history-list"><p class="muted">Your searches will be listed here.</p></div>
+        </article>
+        <article class="panel dataset-panel">
+          <div class="panel-heading"><div><p class="eyebrow">INDEX CONTENT</p><h2>Popular keywords</h2></div><span class="tag">SAMPLE DATA</span></div>
+          <div id="keywordList" class="keyword-list"></div>
+          <div class="add-word"><input id="newWord" placeholder="Add a word..." aria-label="New word" /><input id="newFrequency" type="number" min="1" value="10" aria-label="Frequency" /><button id="addWord">Add</button></div>
+          <p class="muted small">Adding a word updates the trie and dashboard instantly.</p>
+        </article>
+      </section>
+      <footer>Autocomplete Engine <span>Built with Trie · Max-Heap · Hash Map</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
